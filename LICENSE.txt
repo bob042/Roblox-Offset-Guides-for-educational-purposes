@@ -1,4 +1,4 @@
-LordNikky Public License (LNPL-NC-1.0)
+PaperNikky Public License (PNPL-NC-1.0)
 
 By exercising the Licensed Rights (defined below), You accept and agree to be bound by the terms and conditions of this Public License. This license is a custom, proprietary license adapted from public legal frameworks but modified to include strict entity and space restrictions. It is NOT an official Creative Commons license and is not affiliated with Creative Commons.
 
@@ -28,7 +28,7 @@ Your exercise of the Licensed Rights is expressly made subject to the following 
 a. Attribution.
 1. If You Share the Licensed Material (including in modified form), You must:
 A. retain the following if supplied by the Licensor with the Licensed Material:
-i. identification of the creator(s) ("lordnikky") of the Licensed Material and any others designated to receive attribution, in any reasonable manner requested by the Licensor;
+i. identification of the creator(s) ("papernikky") of the Licensed Material and any others designated to receive attribution, in any reasonable manner requested by the Licensor;
 ii. a copyright notice;
 iii. a notice that refers to this Public License;
 iv. a notice that refers to the disclaimer of warranties;
