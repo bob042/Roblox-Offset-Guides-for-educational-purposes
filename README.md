@@ -1,4 +1,4 @@
-# Roblox-Offset-Guides-for-educational-purposes
+# Roblox-Offsets-Guides-for-educational-purposes
 
 
 Repository with various Roblox offset guides, explaining how to find them and what they're used for internally.
