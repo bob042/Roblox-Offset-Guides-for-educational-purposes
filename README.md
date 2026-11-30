@@ -3,7 +3,7 @@
 
 Repository with various Roblox offsets guides, explaining how to find them and what they're used for internally.
 
-**NOTE**: I use community driven offsets names, so if something is named weirdly, or doesn't match the function it is NOT my fault, I simply make guides, but I don't make up the names.
+**NOTE**: I use community driven offset names, so if something is named weirdly, or doesn't match the function it is NOT my fault, I simply make guides, but I don't make up the names.
 
 **Updated to version-2c6fd5e09aaf4cfa** (latest)
 
