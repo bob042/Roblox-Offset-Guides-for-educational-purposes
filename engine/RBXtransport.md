@@ -186,24 +186,34 @@ LABEL_15:
 string `Failed to open send channel {}!`, first xref 
 
 ```c
-    v3 = sub_3A84FC0(a1: (__int64)v10, a2: v1); // <-- ClientChannelConfig
-    v4 = *(__int64 **)(a1 + 2192);
-    v5 = *(_QWORD *)v3;
-    DWORD2(v9) = *(_DWORD *)(v3 + 8);
-    v6 = *v4;
-    *(_QWORD *)&v9 = v5;
-    LOBYTE(v8) = BYTE8(v9);
-    result = (*(__int64 (__fastcall **)(__int64 *, _QWORD, _QWORD, unsigned __int64, int))(v6 + 112))(
-               a1: v4,
-               a2: (unsigned int)v1,
-               a3: (unsigned int)v5,
-               a4: HIDWORD(v5),
-               a5: v8);
-    if ( (_BYTE)result == 0 )
+  }
+  while ( 1 )
+  {
+    v5 = sub_3FF1010(a1: v18, a2: (unsigned int)v1); // <-- look for this, should be above a1 +
+ something and it should bve a v_ with ~2 args
+    LOBYTE(v9) = *(_DWORD *)(v5 + 8);
+    if ( (*(unsigned __int8 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD, int))(**(_QWORD **)(a1 + 2624) + 128LL))(
+           a1: *(_QWORD *)(a1 + 2624),
+           a2: (unsigned int)v1,
+           a3: (unsigned int)*(_QWORD *)v5,
+           a4: HIDWORD(*(_QWORD *)v5),
+           a5: v9) == 0 )
+      break;
+    if ( (unsigned __int64)++v1 >= 0xE )
     {
-      v11 = (char *)sub_3A91A30(a1: (unsigned int)v1);
-      sub_16714A0(a1: "Failed to open send channel {}!", a2: &v11); // <-- here
+      *(_QWORD *)(a1 + 2608) = 0x3FFF;
+      return 1;
     }
+  }
+  if ( byte_829C7F8 == 0 )
+  {
+    v10[0] = sub_4000370(a1: (unsigned int)v1);
+    sub_1CD76F0(a1: "Failed to open send channel {}!", a2: v10); // <-- you're there
+  }
+  if ( (unsigned __int8)qword_829C400 >= 6u && BYTE1(qword_829C400) >= 3u )
+  {
+    v7 = sub_4000370(a1: (unsigned int)v1);
+    v11[0] = v8;
 ```
 
 
