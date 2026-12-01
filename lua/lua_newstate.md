@@ -3,15 +3,14 @@
 search string `Failed to create Lua state`, first xref, decompile:
 
 ```c
-  v10 = sub_258EFB0(a1: (__int64 (__fastcall *)(__int64, _QWORD, _QWORD, __int64))sub_420F830, a2); // lua_newstate
-  v974 = v10;
-  if ( v10 == nullptr )
-    sub_4976D00(a1: "Failed to create Lua state"); // you're here
+  v13 = sub_23830F0(a1: sub_1F7E1C0, a2); // <-- the offset, not the one after a1:
+  v943 = v13;
+  if ( v13 == 0 )
+    sub_4C64F00(a1: "Failed to create Lua state");
+  if ( byte_826DAE8 != 0 )
 ```
 
-so the offset is 0x258EFB0
-
-sig: 48 89 5C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 55 41 56 41 57 48 8D AC 24 ? ? ? ? 48 81 EC 50 02 00 00 4C 8B F2
+so the offset is 0x23830F0
 
 <details>
 
