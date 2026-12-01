@@ -1,21 +1,19 @@
 # LuaD_Throw
 
-search for string `resulting string too large`, first xref decompile:
+search for string `stack overflow`, first xref decompile:
 
 ```c
-      }
-    }
-    sub_266EA40(a1, a2: 4u); // <-- LuaD_Throw
-  }
-  v42 = v12;
-  if ( v9 > 0x40000000uLL / v12 )
-  {
-    v54 = off_71EDEB0;
-    sub_26648D0(a1, a2: "resulting string too large"); // <-- you're here!!!!!!!!!!!!!
-  }
-  v51[2] = a1;
+  sub_241E290(a1, a2: "stack overflow");
+  sub_2379090(a1);
 ```
 
-so the offset is 0x266EA40
+double click the second rva 
 
-sig: 48 83 EC 58 44 8B C2 48 8B D1
+```c
+void __fastcall __noreturn sub_2379090(__int64 a1)
+{
+  sub_237AE80(a1, a2: 2u);
+}
+```
+
+sub_237AE80 is the luaD_throw, so the offset is 0x237AE80
