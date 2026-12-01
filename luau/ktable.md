@@ -11,17 +11,16 @@ search for string ``Trying to call method on object of type: `%s` with incorrect
 first xref, decompile
 
 ```c
-    {
-      if ( v7 < 0
-        || (v12 = qword_80BBE20[v7], (v10 = (__int64 (__fastcall **)(__int64))sub_B27E20(a1: a3, a2: &v12)) == nullptr) ) // <-- the qword is the needed rva
-      {
-        sub_4924110(a1: "%s is not a valid member of %s", v9, a2);
-      }
-      return (*v10)(a1);
-    }
+  v9 = (const char *)(v3 + 24);
+  if ( v9 == nullptr )
+LABEL_11:
+    sub_4C64F00(a1: "Trying to call method on object of type: `%s` with incorrect arguments.", a2); // <-- you're there
+  if ( v7 < 0
+    || (v12 = qword_85EBAB0[v7], (v10 = (__int64 (__fastcall **)(__int64))sub_EAB840(a1: a3, a2: &v12)) == nullptr) ) // <-- its located here, the qword_ or whatever it'll be for you is the Ktable
+  {
+    sub_4C64F00(a1: "%s is not a valid member of %s", v9, a2);
   }
-  sub_4924110(a1: "Trying to call method on object of type: `%s` with incorrect arguments.", a2); // <-- you're here
-}
+  return (*v10)(a1);
 ```
 
-so the offset is 0x80BBE20
+so the offset is 0x85EBAB0
