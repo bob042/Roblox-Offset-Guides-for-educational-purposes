@@ -3,7 +3,7 @@
 
 # FakeDatamodelPointer
 
-string `"[FLog::BrowserServiceDiagnose] BrowserServiceDiagnose RbxEmbeddedWebViewIE::Invoke signalJavaScriptCallback %s"`, first xref
+string `[FLog::BrowserServiceDiagnose] BrowserServiceDiagnose RbxEmbeddedWebViewIE::Invoke signalJavaScriptCallback %s`, first xref
 
 ```c
       if ( v17 >= 0x10 )
@@ -58,7 +58,7 @@ That will be your FakeDatamodelPointer
 
 # RealDataModel 
 
-string `"[FLog::LuaAppExperienceController] LuaAppExperienceController: EnableLuaAppScriptErrorListener is enabled, connecting to ScriptContext.Error."` first xref
+string `[FLog::LuaAppExperienceController] LuaAppExperienceController: EnableLuaAppScriptErrorListener is enabled, connecting to ScriptContext.Error.` first xref
 
 ```c
     if ( (unsigned __int8)qword_81AB508 >= 6u && BYTE1(qword_81AB508) >= 4u )
