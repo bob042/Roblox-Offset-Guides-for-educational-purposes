@@ -7,7 +7,7 @@ search for string `iterate over`
 .rdata:0000000006E275A8                                         ; .text:00000000027368FA↑o ...
 ```
 
-first xref decompile, it is a BIG function and will take a while if you're on older hardware, decompile it and go to very top, press x on first line's sub
+3rd xref decompile, it is a BIG function and will take a while if you're on older hardware, decompile it and go to very top, press x on first line's sub
 
 ```c
 __int64 __fastcall sub_265FAB0(__int64 a1, __int64 a2)
