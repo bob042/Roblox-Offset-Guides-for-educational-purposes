@@ -25,7 +25,7 @@ For any issues or information you can directly contact me using information belo
 
 **EMAIL:** [nikky@nikky.me](mailto:nikky@nikky.me)
 
-Do not be scared to contact me if you have questions or issues, I'm always happy to help!
+**Do not be scared to contact me if you have questions or issues, I'm always happy to help!**
 
 If you found this interesting, a star would be appreciated.
 
