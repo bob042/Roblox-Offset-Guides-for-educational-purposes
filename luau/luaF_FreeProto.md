@@ -55,75 +55,84 @@ NO STRING, take luaC_step offset, without it you can't proceed (i have guide on 
 basically, look for scond rva that is above != 0 and above if block, then, double click that, in that function scroll till the very end
 
 ```c
-            do
-            {
-              if ( v4 >= a2 )
-                break;
-              v15 = *(_QWORD *)(v2 + 104);
-              v16 = *(_QWORD *)(v15 + 8);
-              v4 += (int)(16 * sub_2616270(a1, a2: v15)); // <-- or this
-              *(_QWORD *)(v2 + 104) = v16;
             }
-            while ( v16 != 0 );
+            return v4;
           }
-          for ( i = *(_QWORD *)(v2 + 1192); i != 0; *(_QWORD *)(v2 + 1192) = i )
+          v9 = v2 + 104;
+          if ( *(_QWORD *)(v2 + 104) != 0 || (v9 = v2 + 1208, *(_QWORD *)(v2 + 1208) != 0) )
           {
-            if ( v4 >= a2 )
-              break;
-            v18 = *(_QWORD *)(v2 + 1192);
-            i = *(_QWORD *)(v18 + 8);
-            v4 += (int)(16 * sub_2616270(a1, a2: v18)); // <-- double click this
+            v10 = sub_2395590(a1, a2: v9, a3: v4, a4: a2, a5: -1); // <-- this
           }
-          if ( *(_QWORD *)(v2 + 104) == 0 && i == 0 )
+          else
           {
-LABEL_33:
-            **(_BYTE **)(v2 + 112) = **(_BYTE **)(v2 + 112) & 0xF8 | *(_BYTE *)(v2 + 56) & 3;
-            sub_2614940(a1);
-            *(_BYTE *)(v2 + 57) = 0;
-            if ( byte_8043170 != 0 )
+            v11 = *(int *)(v2 + 14400);
+            if ( (int)v11 >= 8 )
             {
-              v19 = *(void (__fastcall **)(_QWORD))(v2 + 1824);
-              if ( v19 != nullptr )
-                v19(a1: *(_QWORD *)(v2 + 112));
+              v8 = 1;
+              goto LABEL_17;
             }
+            v12 = (_QWORD *)(336 * v11 + v2 + 12040);
+            if ( *v12 == 0 )
+            {
+              *(_DWORD *)(v2 + 14400) = v11 + 1;
+              goto LABEL_17;
+            }
+            v10 = sub_2395590(a1, a2: (_DWORD)v12, a3: v4, a4: a2, a5: (int)v11 + 5); // <-- or this 
+          }
+          v4 = v10;
+LABEL_17:
+          if ( v4 >= a2 )
+          {
+            if ( v8 == 0 )
+              return v4;
+            goto LABEL_19;
           }
         }
-        break;
-      default:
-        break;
-    }
-  }
-  else
-  {
-    sub_2615010(a1);
+      }
+      break;
+    default:
+      break;
   }
   return v4;
 ```
 
-function with 2 args above == 0 && i == 0 ) and under >= a2, double click, again, scroll till the end
+function with 5 args under != 0 or under v_ + 14400
 
 ```c
-LABEL_10:
-    v10 += v5;
-    if ( v10 == v11 )
-    {
-      LODWORD(v9) = v16;
-      LODWORD(v3) = v5;
-      return (unsigned int)(((int)v11 - (int)v9) / (int)v3);
+        {
+          if ( ((*v15 ^ 3) & v26) != 0 )
+          {
+            *v15 = v25 | *v15 & 0xF8;
+          }
+          else
+          {
+            sub_2394280(a1, a2: v15, a3: v5);
+            if ( --v23 == 0 )
+            {
+LABEL_16:
+              v6 = v31;
+              v9 = ((int)v15 - v28) / (int)v12 + 1;
+              goto LABEL_31;
+            }
+          }
+        }
+        v15 += v12;
+        if ( v15 == v16 )
+          goto LABEL_29;
+      }
     }
+LABEL_30:
+    v9 = ((int)v16 - (int)v14) / (int)v10;
+LABEL_31:
+    a4 = v32;
+    a2 = v30;
+    v8 = a5;
+    goto LABEL_32;
   }
-  if ( ((*v10 ^ 3) & v14) != 0 )
-  {
-    *v10 = v13 | *v10 & 0xF8;
-    goto LABEL_10;
-  }
-  sub_26143E0(a1, a2: (__int64)v10, a3: a2);
-  if ( --v8 != 0 )
-    goto LABEL_10;
-  return (unsigned int)(((int)v10 - v16) / (int)v5 + 1);
+  return a3;
 ```
 
-the last rva, double click that (literally last rva sub_26143E0), in that function, scroll till the end, look for case 0xF above case 0x10
+literally the last rva in that fuction, double click that
 
 ```c
         a4: *(unsigned __int8 *)(a2 + 2));
@@ -165,6 +174,8 @@ LABEL_60:
       return (unsigned int)*(unsigned __int8 *)(a2 + 1) - 4;
   }
 ```
+
+under case 0xE which is under return result;
 
 so after all of this, you were able to find luaF_freeproto. Good job, and if you failed to, just dm me idfk
 
