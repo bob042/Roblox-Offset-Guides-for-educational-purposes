@@ -12,8 +12,6 @@ search for string `{\"type\":\"string\",\"cat\":%d,\"size\":%d,\"data\":\`, firs
 
 so the offset is 0x2659700
 
-sig: 48 89 5C 24 ? 57 48 83 EC 20 48 8D 15
-
 <details>
 
 <summary><b>verify</b></summary>
