@@ -189,8 +189,7 @@ string `Failed to open send channel {}!`, first xref
   }
   while ( 1 )
   {
-    v5 = sub_3FF1010(a1: v18, a2: (unsigned int)v1); // <-- look for this, should be above a1 +
- something and it should bve a v_ with ~2 args
+    v5 = sub_3FF1010(a1: v18, a2: (unsigned int)v1); // <-- look for this, should be above a1 + something and it should bve a v_ with ~2 args
     LOBYTE(v9) = *(_DWORD *)(v5 + 8);
     if ( (*(unsigned __int8 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD, int))(**(_QWORD **)(a1 + 2624) + 128LL))(
            a1: *(_QWORD *)(a1 + 2624),
