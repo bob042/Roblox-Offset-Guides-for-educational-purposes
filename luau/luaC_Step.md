@@ -1,43 +1,31 @@
 # LuaC_Step
 
-search for string `InvalidInstance`, second xref, decompile and scroll up until you see that big wall of __int:
-
+search for string `ProceduralModel Attributes.{} does not contain a valid attribute value.`, first xref 
 ```c
-  v4 = *(_QWORD *)(a1 + 24);
-  v5 = *(_QWORD *)(v4 + 80);
-  if ( *a2 != nullptr )
-  {
-    v19 = ((char *)v3[1] - (char *)*v3) >> 4;
-    if ( *(_QWORD *)(v4 + 88) >= v5 )
-    {
-      LOBYTE(a2) = 1;
-      sub_26838F0(a1, a2); // <-- luaC_Step
-    }
-    v20 = *(_BYTE *)(a1 + 1);
-    if ( (v20 & 4) != 0 )
-    {
-      v21 = *(_QWORD *)(a1 + 24);
-      *(_BYTE *)(a1 + 1) = v20 & 0xFB;
-      *(_QWORD *)(a1 + 80) = *(_QWORD *)(v21 + 56);
-      *(_QWORD *)(v21 + 56) = a1;
-    }
-    if ( (unsigned __int64)(*(_QWORD *)(a1 + 40) + 16LL) > **(_QWORD **)(a1 + 8)
-      && (unsigned int)sub_265C4D0(a1, a2: 1) == 0 )
-    {
-LABEL_134:
-      sub_26968A0(a1, a2: "stack overflow");
-      sub_265EE60(a1);
-    }
-    v86 = *(_QWORD *)(a1 + 40);
-    v22 = *(unsigned __int8 *)(a1 + 4);
-    v23 = *(_QWORD *)(a1 + 24);
-    if ( byte_7D64A70 < 0 )
-    {
+                            v193 = 0;
+LABEL_353:
+                            v244.m128i_i64[0] = (__int64)"ProceduralModel Attributes.{} does not contain a valid attribute value."; // <-- you're there
+                            v244.m128i_i64[1] = 71;
+                            v246.m128i_i64[0] = v193;
+                            v267 = v246;
+                            v243.m128i_i64[0] = 12;
+                            v243.m128i_i64[1] = (__int64)&v267;
+                            v247 = v243;
+                            v248 = v244;
+                            sub_1C97BB0(a1: 3, a2: &v248, a3: &v247);
+                            goto LABEL_354;
+                          }
+                          if ( *(_QWORD *)(*(_QWORD *)(a2 + 72) + 8LL) >= **(_QWORD **)(a2 + 72) )
+                          {
+                            LOBYTE(v192) = 1;
+                            sub_2395AB0(a1: a2, a2: v192); // <-- luaC_Step
+                          }
+                          v190 = *(_QWORD *)(a2 + 96) - 16LL;
 ```
 
-so the offset is 0x26838F0
+basically, under the string and under LOBYTE(v___) = 1
 
-sig: 48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 54 41 56 41 57 48 83 EC 30 48 8B 59 ? 0F B6 FA
+so the offset is 0x2395AB0
 
 
 <details>
