@@ -1,3 +1,5 @@
+**Credits to intnul (929338165783822337) for giving me an easier method to find this!!! Thanks for making this even better**
+
 # LuaC_Step
 
 search for string `Current asset id is %lld` (or `current identity`), first xref 
