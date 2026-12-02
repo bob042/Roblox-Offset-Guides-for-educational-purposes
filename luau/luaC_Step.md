@@ -1,32 +1,32 @@
 # LuaC_Step
 
-search for string `ProceduralModel Attributes.{} does not contain a valid attribute value.`, first xref 
+search for string `Current asset id is %lld` (or `current identity`), first xref 
 ```c
-                            v193 = 0;
-LABEL_353:
-                            v244.m128i_i64[0] = (__int64)"ProceduralModel Attributes.{} does not contain a valid attribute value."; // <-- you're there
-                            v244.m128i_i64[1] = 71;
-                            v246.m128i_i64[0] = v193;
-                            v267 = v246;
-                            v243.m128i_i64[0] = 12;
-                            v243.m128i_i64[1] = (__int64)&v267;
-                            v247 = v243;
-                            v248 = v244;
-                            sub_1C97BB0(a1: 3, a2: &v248, a3: &v247);
-                            goto LABEL_354;
-                          }
-                          if ( *(_QWORD *)(*(_QWORD *)(a2 + 72) + 8LL) >= **(_QWORD **)(a2 + 72) )
-                          {
-                            LOBYTE(v192) = 1;
-                            sub_2395AB0(a1: a2, a2: v192); // <-- luaC_Step
-                          }
-                          v190 = *(_QWORD *)(a2 + 96) - 16LL;
+  }
+  if ( (unsigned int)sub_2407640(a1, a2: v4) != 0 )
+  {
+    if ( *(_QWORD *)(*(_QWORD *)(a1 + 72) + 8LL) >= **(_QWORD **)(a1 + 72) )
+      sub_2395AB0(a1, a2: 1); // <-- look for this
+    v4 = *(_QWORD *)(a1 + 96) - 16LL;
+LABEL_10:
+    v6 = (const char *)(*(_QWORD *)v4 + 24LL);
+    goto LABEL_11;
+  }
+  v6 = nullptr;
+LABEL_11:
+  v7 = v9;
+  sub_1C98240(a1: 0, a2: "%s %d", v6, (_DWORD)v9); 
+LABEL_13:
+  if ( v7 == 5 && *((_QWORD *)&v9 + 1) != 0 )
+    sub_1C98240(a1: 0, a2: "Current asset id is %lld", *((_QWORD *)&v9 + 1)); // <-- you're there
+  return 0;
 ```
 
-basically, under the string and under LOBYTE(v___) = 1
+just look for rva that is under other rva that has != 0
 
-so the offset is 0x2395AB0
+<img width="508" height="177" alt="image" src="https://github.com/user-attachments/assets/df9fe821-5915-4e1b-b940-4bd1dba99507" />
 
+as this image suggests, under != 0
 
 <details>
 
